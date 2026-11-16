@@ -1811,6 +1811,69 @@ tr[data-macro-line]:hover {
 
 .macros-loading-indicator {
   padding: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.macros-loading-indicator::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--background-modifier-border);
+  border-top-color: var(--interactive-accent);
+  border-radius: 50%;
+  animation: macros-search-spin 0.8s linear infinite;
+}
+
+@keyframes macros-search-spin {
+  to { transform: rotate(360deg); }
+}
+
+.macros-search-error {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  text-align: left;
+  border: 1px solid var(--background-modifier-error);
+  border-left: 4px solid var(--text-error);
+  border-radius: 6px;
+  background-color: var(--background-modifier-error-hover);
+  color: var(--text-error);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.macros-search-error.is-hidden {
+  display: none;
+}
+
+.macros-search-error .search-error-label {
+  font-weight: 600;
+}
+
+.macros-search-error .search-error-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.macros-search-error .search-error-retry {
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--interactive-accent);
+  background-color: var(--background-primary);
+  color: var(--interactive-accent);
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.macros-search-error .search-error-retry:hover {
+  background-color: var(--interactive-accent-hover);
+  color: var(--text-on-accent);
 }
 
 .macros-no-results-message {
@@ -8294,16 +8357,23 @@ body:not(.theme-obsidian) .api-credentials-success {
    MACROS PLUGIN - TABBED SETTINGS STYLES
    =========================================== */
 
+/* Tab Splitter — keeps nav and content side by side in document flow */
+.macros-settings-split {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
 /* Tab Navigation */
 .macros-settings-nav {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-bottom: 20px;
   border-right: 1px solid var(--background-modifier-border);
   padding-right: 16px;
-  min-width: 200px;
-  float: left;
+  min-width: 190px;
+  max-width: 260px;
+  flex-shrink: 0;
 }
 
 /* Individual Tab Button */
@@ -8355,9 +8425,11 @@ body:not(.theme-obsidian) .api-credentials-success {
 
 /* Tab Content Area */
 .macros-settings-content {
-  margin-left: 220px;
-  min-height: 400px;
+  flex: 1;
+  min-width: 0;
   padding: 0 16px;
+  overflow-y: auto;
+  max-height: calc(100vh - 120px);
 }
 
 /* Support Tab Specific Styles */
@@ -8747,8 +8819,11 @@ body:not(.theme-obsidian) .api-credentials-success {
 
 /* Mobile Responsive Design */
 @media (max-width: 768px) {
+  .macros-settings-split {
+    flex-direction: column;
+  }
+
   .macros-settings-nav {
-    float: none;
     flex-direction: row;
     flex-wrap: wrap;
     margin-bottom: 16px;
