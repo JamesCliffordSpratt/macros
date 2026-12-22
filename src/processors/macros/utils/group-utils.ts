@@ -50,7 +50,7 @@ export function processLinesIntoGroups(lines: string[], plugin: MacrosPlugin): G
           i++;
         }
       }
-    } else if (!line.startsWith('-')) {
+    } else if (!line.startsWith('-') && !line.toLowerCase().startsWith('id:')) {
       // Regular food item not part of a meal or group
       if (line.trim().length > 0) {
         const foodName = extractFoodName(line);
